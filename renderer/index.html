@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:">
+<title>گەڵا</title>
+<link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/vazirmatn/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/vazirmatn/600.css">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<div class="shell">
+  <div id="shade" hidden></div>
+  <aside>
+    <button id="xdrawer" title="بستن">✕</button>
+    <div id="summary"></div>
+    <button data-view="books"><img src="icons/m-lib.png" alt=""><span>کتابخانه‌ی من</span></button>
+    <button data-view="fav"><img src="icons/m-fav.png" alt=""><span>علاقه‌مندی‌ها</span></button>
+    <button data-view="notes"><img src="icons/m-notes.png" alt=""><span>یادداشت‌ها</span></button>
+    <button data-view="marks"><img src="icons/m-mark.png" alt=""><span>نشانک‌ها</span></button>
+    <hr>
+    <div class="shelfhead"><img src="icons/m-shelf.png" alt=""><span>قفسه‌ها</span><button id="editshelves" title="ویرایش قفسه‌ها"><img src="icons/shelf-edit.png" alt=""></button><button id="newshelf" title="قفسه جدید">＋</button></div>
+    <div id="shelves"></div>
+    <span class="grow"></span>
+    <div class="foot"><button id="prefsbtn"><img src="icons/m-settings.png" alt=""><span>تنظیمات</span></button><button data-view="stats"><img src="icons/m-stats.png" alt=""><span>آمار</span></button></div>
+  </aside>
+  <main>
+    <header class="top">
+      <div class="tools"><button id="drawerbtn" title="منو"><img src="icons/sidebar.png" alt="منو"></button><button id="add" title="افزودن کتاب"><img src="icons/book.png" alt="افزودن کتاب"></button></div>
+      <div class="find"><label class="searchbox"><input type="search" id="search" placeholder="جستجو در کتابخانه من"><img src="icons/search.png" alt=""></label>
+      <button id="sort"><span>ترتیب</span><img src="icons/sort.png" alt=""></button></div>
+    </header>
+    <div id="content"></div>
+  </main>
+</div>
+<div id="reader" hidden>
+  <header class="rh">
+    <button id="close" class="chip" title="خروج">✕</button><b id="rtitle" data-raw></b><span class="grow"></span>
+    <span id="timer">00 : 00 : 00</span>
+    <span class="chip"><input type="text" inputmode="numeric" id="pnum"></span><span class="chip">از <span id="ptotal"></span> صفحه</span>
+    <span class="grow"></span>
+    <div class="cluster" dir="ltr">
+      <button id="night" class="ib" title="حالت شب و روز"><img src="icons/sun.png" alt=""></button><button id="zout" class="ib" title="کوچک‌نمایی"><img src="icons/zout.png" alt=""></button><span class="zoombox"><input type="range" id="zoom" min="50" max="300" step="10" value="100"><b id="zval"></b></span><button id="zin" class="ib" title="بزرگنمایی"><img src="icons/zin.png" alt=""></button>
+      <button id="m-scroll" class="ib" title="اسکرول پیوسته"><img src="icons/slidev.png" alt=""></button><button id="m-slide" class="ib" title="اسلاید"><img src="icons/slideh.png" alt=""></button><button id="d-rtl" class="ib" title="راست به چپ"><img src="icons/rtl.png" alt=""></button><button id="d-ltr" class="ib" title="چپ به راست"><img src="icons/ltr.png" alt=""></button><button id="s-2" class="ib" title="دو صفحه"><img src="icons/two.png" alt=""></button><button id="s-1" class="ib" title="تک صفحه"><img src="icons/one.png" alt=""></button><button id="fav" class="ib" title="علاقه‌مندی"><img src="icons/heart.png" alt=""></button><button id="mark" class="ib" title="نشانک"><img src="icons/ribbon.png" alt=""></button><button id="panelbtn" class="ib" title="یادداشت‌ها"><img src="icons/pencil.png" alt=""></button>
+    </div>
+    <input type="hidden" id="mode" value="scroll"><input type="hidden" id="spread" value="1">
+  </header>
+  <div class="body">
+    <button class="arrow" id="left">‹</button>
+    <div id="pages"></div>
+    <button class="arrow" id="right">›</button>
+    <div id="panel" hidden>
+      <textarea id="note" placeholder="یادداشت برای صفحهٔ فعلی..."></textarea><button id="savenote" class="dark">ثبت یادداشت</button>
+      <div id="plist"></div>
+    </div>
+  </div>
+</div>
+<dialog id="namedlg"><form method="dialog"><p id="label"></p><input id="name" required><menu><button value="ok" class="dark">تأیید</button><button value="cancel" formnovalidate>انصراف</button></menu></form></dialog>
+<div id="menu" hidden></div>
+<dialog id="info"></dialog>
+<dialog id="edit"><form method="dialog"><label>نام<input name="title" required></label><label>نویسنده<input name="author"></label><label>ناشر<input name="publisher"></label><label>توضیحات<textarea name="desc"></textarea></label><menu><button value="ok" class="dark">ذخیره</button><button value="no" formnovalidate>انصراف</button></menu></form></dialog>
+<dialog id="prefs"><form method="dialog"><menu><b class="grow">نمایش</b><button>✕</button></menu></form>
+<div class="pgrid">
+<label class="opt">استفاده نکردن از صفحهٔ اول به‌عنوان جلد<input type="checkbox" data-set="noCover"></label>
+<label class="opt">جلد کتاب برش نخورد<input type="checkbox" data-set="noCrop"></label>
+<label class="opt">زبان<select data-set="lang"><option value="fa" data-raw>فارسی</option><option value="ku" data-raw>کوردی</option><option value="en" data-raw>English</option></select></label>
+<label class="opt">تقویم<select data-set="calendar"><option value="jalali">جلالی</option><option value="hetawi" data-raw>هەتاوی</option><option value="gregory">میلادی</option></select></label>
+<label class="opt">فونت<select data-set="font"><option value="Vazirmatn">وزیرمتن</option><option value="system-ui">فونت سیستم</option><option value="serif">سریف</option></select></label>
+<label class="opt">حالت نمایش<select data-set="theme"><option value="system">مطابق سیستم</option><option value="light">روشن</option><option value="dark">تاریک</option><option value="sepia">کاهی</option></select></label>
+<div class="wide"><p>رنگ تم</p><div id="colors"></div></div>
+<div class="wide"><p>پس‌زمینه</p><div id="bgs"></div><button id="localbg">وارد کردن تصویر محلی</button></div>
+</div>
+<div class="about" data-raw><img src="icons/logo.png" alt="">
+<b dir="ltr">www.linux.krd</b><span>بەرهەمی کوردلینوکس</span>
+<p><b>گەڵا(Gela)،</b><br>کتێبخوێنێک بۆ خوێندن و بەڕێوەبردنی<br>پەڕتووکەکان بە شێوەی PDF.</p></div></dialog>
+<style id="usercss"></style>
+<script src="../node_modules/chart.js/dist/chart.umd.js"></script>
+<script type="module" src="app.js"></script>
+</body></html>
