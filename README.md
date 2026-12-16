@@ -1,6 +1,16 @@
+<p align="center">
+  <img src="[https://github.com/linux-krd/pere/blob/main/ui/klogo.png](https://github.com/linux-krd/Gela/blob/main/renderer/icons/logo.png)" alt="کورد لینوکس (قەزوان)" width="320">
+</p>
+<p align="center">
+
+
+
+
 # گەڵا · Gela · گەڵا
 
 [کوردی](#کوردی) · [فارسی](#فارسی) · [English](#english)
+
+</p>
 
 ---
 
@@ -39,7 +49,7 @@ npm run build:deb    # دروستکردنی بنکەی deb لە dist/
 
 ---
 
-## فارسی
+## فارسی( معنی: برگ)
 
 **گەڵا (Gela)** برنامه‌ای برای خواندن و مدیریت کتاب‌های PDF برای دبیان و اوبونتو است. ساخته‌ی [کوردلینوکس](https://www.linux.krd).
 
@@ -74,7 +84,7 @@ npm run build:deb    # ساخت بسته‌ی deb در پوشه‌ی dist/
 
 ---
 
-## English
+## English (leaf)
 
 **Gela** is a PDF reader and library manager for Debian and Ubuntu, made by [Linux Kurd](https://www.linux.krd).
 
