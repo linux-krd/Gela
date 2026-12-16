@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="[https://github.com/linux-krd/pere/blob/main/ui/klogo.png](https://github.com/linux-krd/Gela/blob/main/renderer/icons/logo.png)" alt="کورد لینوکس (قەزوان)" width="320">
+  <img src="https://raw.githubusercontent.com/linux-krd/Gela/refs/heads/main/renderer/icons/logo.png" alt="کورد لینوکس (قەزوان)" width="320">
 </p>
 <p align="center">
 
