@@ -8,6 +8,7 @@
 [کوردی](#کوردی) · [فارسی](#فارسی) · [English](#english)
 </p>
 
+![](https://github.com/linux-krd/Gela/blob/main/build/icons/Screenshot%20From%202026-12-16%2018-40-44.png)
 ---
 
 ## کوردی
